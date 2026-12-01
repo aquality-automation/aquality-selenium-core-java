@@ -1,8 +1,9 @@
 package tests.applications.windowsApp;
 
 import aquality.selenium.core.applications.IApplication;
-import io.appium.java_client.windows.WindowsDriver;
-import io.appium.java_client.windows.options.WindowsOptions;
+import io.appium.java_client.remote.AutomationName;
+import io.appium.java_client.wincore.WincoreDriver;
+import io.appium.java_client.wincore.options.WincoreOptions;
 import org.openqa.selenium.WebDriver;
 
 import java.net.URL;
@@ -10,13 +11,13 @@ import java.time.Duration;
 
 public class WindowsApplication implements IApplication {
     private long implicitWaitSeconds;
-    private final WindowsDriver driver;
+    private final WincoreDriver driver;
 
     WindowsApplication(long implicitWaitSeconds, String appPath, URL serviceUrl) {
-        WindowsOptions options = new WindowsOptions();
+        WincoreOptions options = new WincoreOptions();
         options.setApp(appPath);
-        options.setAutomationName("Wincore");
-        driver = new WindowsDriver(serviceUrl, options);
+        options.setAutomationName(AutomationName.WINCORE);
+        driver = new WincoreDriver(serviceUrl, options);
         setImplicitWaitTimeout(Duration.ofSeconds(implicitWaitSeconds));
     }
 
